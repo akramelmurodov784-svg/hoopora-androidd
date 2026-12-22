@@ -1387,7 +1387,7 @@ function renderScene(){
   if(modalBackdrop.classList.contains("open")&&state.modalTab==="customize"){for(const it of state.previewCanvases){if(!it.canvas.isConnected)continue;it.kind==="ball"?drawBallPreview(it.canvas,it.data,state.time):drawCourtPreview(it.canvas,it.data,state.time);}}
 }
 let lastFrame=performance.now();
-function tick(now){const dt=clamp((now-lastFrame)/1000,0,MAX_DT);lastFrame=now;updateSimulation(dt);renderScene();requestAnimationFrame(tick);}
+function tick(now){const dt=clamp((now-lastFrame)/1000,0,MAX_DT);lastFrame=now;updateSimulation(dt*1.4);renderScene();requestAnimationFrame(tick);}
 
 /* 17. UI, 5 HEARTS HUD & INTERACTIVE MODALS */
 function showToast(msg){toastEl.textContent=msg;toastEl.classList.add("visible");clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>toastEl.classList.remove("visible"),2200);}
